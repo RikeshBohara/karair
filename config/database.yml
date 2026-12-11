@@ -85,10 +85,12 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    url: <%= ENV['DATABASE_URL'] %>
-    database: karair_production
-    username: karair
-    password: <%= ENV["KARAIR_DATABASE_PASSWORD"] %>
+    url: <%= ENV["DATABASE_URL"] %>
+    # When DATABASE_URL is set, it takes precedence over other settings
+    # Otherwise, configure with:
+    # database: karair_production
+    # username: karair
+    # password: <%= ENV["KARAIR_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production
     database: karair_production_cache

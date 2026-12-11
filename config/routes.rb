@@ -6,9 +6,6 @@ Rails.application.routes.draw do
     post "send_interview_email", on: :member
   end
 
-  get "profiles/show"
-  get "profiles/edit"
-  get "profiles/update"
   devise_for :users,
               controllers: {
                 sessions: "users/sessions",
@@ -21,8 +18,6 @@ Rails.application.routes.draw do
     post "mark_as_read", on: :member
   end
 
-
-  get "home/index"
   get "status" => "application#status"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

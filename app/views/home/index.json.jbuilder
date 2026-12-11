@@ -28,7 +28,7 @@ if user_signed_in?
       end
       json.application_count job.job_applications.count
     end
-    
+
     json.expired_jobs @expired_jobs do |job|
       json.extract! job, :id, :title, :description, :location, :job_type, :end_date, :created_at, :updated_at
       json.user_email job.user.email
@@ -39,4 +39,3 @@ if user_signed_in?
     end
   end
 end
-

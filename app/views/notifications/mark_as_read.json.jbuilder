@@ -24,4 +24,3 @@ json.notifiable do
 end
 
 json.message "Notification marked as read"
-

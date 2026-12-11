@@ -30,11 +30,13 @@ class Users::RegistrationsController < Devise::RegistrationsController
   private
 
   # Strong params for Devise sign-up
+  # Role is permitted to allow users to choose between recruiter/applicant during registration
+  # The value is validated against User.roles keys in the model
   def sign_up_params
     params.require(:user).permit(:email, :password, :password_confirmation, :role)
   end
 
   def after_sign_up_path_for(resource)
-    edit_profile_path(resource.profile)
+    edit_profile_path(resource)
   end
 end

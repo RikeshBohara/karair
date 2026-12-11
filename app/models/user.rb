@@ -20,4 +20,8 @@ class User < ApplicationRecord
   def build_default_profile
     build_profile.save(validate: false)
   end
+
+  def after_sign_up_path_for(resource)
+    edit_profile_path(resource)
+  end
 end

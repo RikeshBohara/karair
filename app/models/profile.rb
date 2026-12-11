@@ -20,6 +20,8 @@ class Profile < ApplicationRecord
   after_save :update_profile_completed
 
   def completed?
+    return false unless user
+
     if user.applicant?
       first_name.present? &&
       last_name.present? &&

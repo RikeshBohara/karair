@@ -11,14 +11,25 @@ class Job < ApplicationRecord
   before_destroy :purge_image
 
   validates :title, presence: true
-  validates :end_date, presence: true, inclusion: { in: (Date.today..), message: "must be in the future" }
+  validates :description, presence: true
+  validates :location, presence: true
+  validates :job_type, presence: true
+  validates :end_date, presence: true
+  validate :end_date_in_future
 
-  scope :active, -> { where("end_date >= ?", Date.today) }
-  scope :expired, -> { where("end_date < ?", Date.today) }
+  scope :active, -> { where("end_date >= ?", Date.current) }
+  scope :expired, -> { where("end_date < ?", Date.current) }
 
   private
 
   def purge_image
     image.purge_later
+  end
+
+  def end_date_in_future
+    return if end_date.blank?
+    if end_date < Date.current
+      errors.add(:end_date, "must be in the future")
+    end
   end
 end

@@ -13,7 +13,6 @@ class JobApplicationsController < ApplicationController
   end
 
   def show
-    @job_application = JobApplication.find(params[:id])
     respond_to do |format|
       format.html
       format.json

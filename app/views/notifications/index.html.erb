@@ -1,4 +1,4 @@
-<div class="container mx-auto px-4 py-8 max-w-4xl">
+<div class="container mx-auto px-4 py-8 max-w-4xl" data-controller="notification-channel">
   <div class="bg-white rounded-lg shadow-sm mb-6">
     <div class="border-b border-gray-200 px-6 py-4">
       <div class="flex justify-between items-center">
@@ -15,7 +15,7 @@
     </div>
 
     <% if @notifications.any? %>
-      <div class="divide-y divide-gray-100">
+      <div class="divide-y divide-gray-100" data-notification-channel-target="notificationList">
         <% @notifications.each do |notification| %>
           <%= link_to mark_as_read_notification_path(notification), data: { turbo_method: :post }, class: "block hover:bg-gray-50 transition-colors #{notification.read_at? ? 'bg-white' : 'bg-blue-50'}" do %>
             <div class="px-6 py-4 flex items-start gap-4">
@@ -46,7 +46,7 @@
         <% end %>
       </div>
     <% else %>
-      <div class="px-6 py-16 text-center">
+      <div class="px-6 py-16 text-center" data-notification-channel-target="notificationList">
         <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
           <i class="fas fa-bell-slash text-gray-400 text-2xl"></i>
         </div>

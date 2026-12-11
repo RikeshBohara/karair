@@ -1,4 +1,4 @@
-<nav class="bg-white border-gray-200 h-18 min-w-screen mx-auto mb-6 px-4 fixed top-0 left-0 right-0 z-50">
+<nav class="bg-white border-gray-200 h-18 min-w-screen mx-auto mb-6 px-4 fixed top-0 left-0 right-0 z-50" data-controller="notification-channel" data-notification-channel-unread-badge-target="unreadBadge">
   <div class="flex h-full items-center justify-around">
     <div class="flex items-center gap-6">
       <%= link_to "KarAir", root_path, class: "text-4xl text-orange-600" %>
@@ -15,13 +15,15 @@
       <% if user_signed_in? %>
         <% if current_user.recruiter? %>
           <%= link_to notifications_path, class: "hover:text-gray-900 px-3 py-2 rounded-md text-base relative text-gray-700 inline-flex items-center justify-center" do %>
-            <% if current_user.notifications.unread.any? %>
+            <% unread_count = current_user.notifications.unread.count %>
+            <% if unread_count > 0 %>
               <i class="fa-solid fa-bell text-xl"></i>
               <span class="absolute top-0 right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[9px] font-bold leading-none text-white bg-red-500 rounded-full border-2 border-white shadow-sm">
-                <%= current_user.notifications.unread.count > 99 ? '99+' : current_user.notifications.unread.count %>
+                <%= unread_count > 99 ? '99+' : unread_count %>
               </span>
             <% else %>
               <i class="fa-regular fa-bell text-xl"></i>
+              <span class="absolute top-0 right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[9px] font-bold leading-none text-white bg-red-500 rounded-full border-2 border-white shadow-sm hidden">0</span>
             <% end %>
           <% end %>
         <% end %>

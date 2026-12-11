@@ -35,7 +35,7 @@ class ProfilesController < ApplicationController
   private
 
   def set_profile
-    @profile = Profile.find_by(user_id: params[:id].to_i)
+    @profile = current_user.profile
   end
 
   def authorize_profile!

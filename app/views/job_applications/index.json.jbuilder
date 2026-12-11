@@ -1,6 +1,6 @@
 json.array! @job_applications do |job_application|
   json.extract! job_application, :id, :status, :cover_letter, :created_at, :updated_at
-  
+
   json.job do
     json.extract! job_application.job, :id, :title, :description, :location, :job_type, :end_date
     json.user_email job_application.job.user.email
@@ -8,7 +8,7 @@ json.array! @job_applications do |job_application|
       json.image_url url_for(job_application.job.image)
     end
   end
-  
+
   json.applicant do
     json.id job_application.user.id
     json.email job_application.user.email

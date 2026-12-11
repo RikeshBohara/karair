@@ -5,7 +5,6 @@ class InterviewMailer < ApplicationMailer
   #   en.interview_mailer.interview_email.subject
   #
   def interview_email(job, applicant, recruiter)
-    Rails.logger.debug "InterviewMailer: job=#{job.inspect}, applicant=#{applicant.inspect}, recruiter=#{recruiter.inspect}"
     @job = job
     @applicant = applicant
     @recruiter = recruiter
