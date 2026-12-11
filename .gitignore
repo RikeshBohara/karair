@@ -39,6 +39,3 @@
 # Ignore gemlock
 Gemfile.lock
 
-# Ignore vendor/bundle (local bundle install)
-/vendor/bundle
-

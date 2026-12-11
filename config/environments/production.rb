@@ -21,8 +21,8 @@ Rails.application.configure do
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"
 
-  # Store uploaded files on Cloudflare R2 (see config/storage.yml for options).
-  config.active_storage.service = :r2
+  # Store uploaded files on the local file system (see config/storage.yml for options).
+  config.active_storage.service = :local
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   config.assume_ssl = true
@@ -46,27 +46,12 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Redis cache store (Upstash)
-  config.cache_store = :redis_cache_store, {
-    url: ENV.fetch("REDIS_URL"),
-    ssl_params: { verify_mode: OpenSSL::SSL::VERIFY_NONE },
-    connect_timeout: 30,
-    read_timeout: 1,
-    write_timeout: 1,
-    reconnect_attempts: 3,
-    error_handler: ->(method:, returning:, exception:) {
-      Rails.logger.error "Redis cache error: #{exception.message}"
-      Sentry.capture_exception(exception) if defined?(Sentry)
-    }
-  }
+  # Replace the default in-process memory cache store with a durable alternative.
+  config.cache_store = :solid_cache_store
 
-  # Redis for Active Job (Solid Queue uses DB, but Action Cable needs Redis)
-  # config.active_job.queue_adapter = :solid_queue
-  # config.solid_queue.connects_to = { database: { writing: :queue } }
-
-  # Action Cable uses Redis (Upstash)
-  config.action_cable.url = ENV.fetch("REDIS_URL")
-  config.action_cable.allowed_request_origins = ENV.fetch("ALLOWED_HOSTS", "").split(",")
+  # Replace the default in-process and non-durable queuing backend for Active Job.
+  config.active_job.queue_adapter = :solid_queue
+  config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
